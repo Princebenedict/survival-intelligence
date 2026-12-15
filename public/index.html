@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Survival Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head><body>
+<header class="nav"><a href="#top" class="brand">Survival Intelligence</a><nav><a href="#method">Method</a><a href="#explore">Explore</a><a href="#lookup">Look up a token</a></nav></header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-copy">
+    <h1>How long does a token actually live?</h1>
+    <p class="lede">More than half of the tokens launched since 2021 are now inactive, according to CoinGecko and GeckoTerminal. Survival Intelligence turns that fact into curves you can read: build a cohort from CoinGecko history, then see where any token sits against its peers.</p>
+    <div class="cta"><a class="btn" href="#explore">Explore cohorts</a><a class="btn ghost" href="#lookup">Score a token</a></div>
+  </div>
+  <svg class="hero-art" viewBox="0 0 520 360" aria-hidden="true">
+    <path class="stair" pathLength="1" d="M20,30H70V70H120V98H170V150H230V176H290V214H350V236H420V262H500"/>
+    <path class="stair s2" pathLength="1" d="M20,30H60V120H110V170H160V215H210V250H270V280H340V300H500"/>
+    <line x1="20" y1="330" x2="500" y2="330" class="axis"/>
+  </svg>
+</section>
+
+<section id="method" class="band">
+  <h2>How the analysis works</h2>
+  <div class="trio">
+    <article><h3>Birth is the first day of price data</h3><p>Each token enters the study on the first day CoinGecko has a price for it. Its age is counted in days from there.</p></article>
+    <article><h3>Death is 30 quiet days</h3><p>A token counts as dead when its daily volume stays under $500 for 30 days in a row. The date of death is the last day it traded above that line.</p></article>
+    <article><h3>Still-alive tokens are not ignored</h3><p>Tokens that are still trading are censored: we know they lived at least this long. The Kaplan-Meier estimator uses them correctly instead of counting them as survivors forever.</p></article>
+  </div>
+</section>
+
+<section id="explore" class="explore">
+  <div class="sec-head"><h2>Cohort survival curves</h2><p>Each line shows the share of tokens still active at a given age. Group the cohort to compare.</p></div>
+  <div id="status" class="status"></div>
+  <div class="toolbar" id="toolbar" hidden>
+    <label>Compare by
+      <select id="mode"><option value="chain">Chain</option><option value="liq">Early liquidity</option><option value="year">Launch half-year</option><option value="none">All tokens</option></select>
+    </label>
+    <span id="meta" class="muted"></span>
+  </div>
+  <div class="chart-wrap" id="chartwrap" hidden>
+    <svg id="chart" viewBox="0 0 800 400" role="img" aria-label="Kaplan-Meier survival curves"></svg>
+    <div id="tip" class="tip" hidden></div>
+  </div>
+  <div id="legend" class="legend"></div>
+  <div id="patterns" class="patterns"></div>
+</section>
+
+<section id="lookup" class="lookup">
+  <div class="sec-head"><h2>Where does a token rank?</h2><p>Paste a contract address. We pull its history from CoinGecko, measure its lifetime, and place it on the curves above.</p></div>
+  <form id="form" class="form">
+    <select id="chain" aria-label="Chain"><option value="ethereum">Ethereum</option><option value="binance-smart-chain">BNB Chain</option><option value="solana">Solana</option><option value="base">Base</option><option value="arbitrum-one">Arbitrum</option><option value="polygon-pos">Polygon</option><option value="optimistic-ethereum">Optimism</option><option value="avalanche">Avalanche</option></select>
+    <input id="addr" placeholder="Token contract address" autocomplete="off" spellcheck="false" required>
+    <button class="btn" id="go">Score token</button>
+  </form>
+  <div id="result"></div>
+</section>
+</main>
+
+<footer><p>Data: CoinGecko API (market_chart, coins list, contract lookup). Cohorts are a random sample of CoinGecko listed tokens that fit the history window, so read results as estimates, not census counts. Early liquidity is the average daily volume over a token's first 14 days. Nothing here is financial advice.</p></footer>
+<script src="app.js"></script>
+</body></html>
